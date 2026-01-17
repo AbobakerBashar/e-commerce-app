@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+body {
+	font-family: "Montserrat", sans-serif;
+}
+@theme {
+	--color-primary: #f97316;
+	--color-secondary: #0ea5e9;
+	--color-accent: #84cc16;
+	--animate-custom: custom;
+}
