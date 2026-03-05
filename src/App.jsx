@@ -12,6 +12,7 @@ import ShpoingList from "./components/ShpoingList";
 import { AuthProvider } from "./contexts/AuthContext";
 import AboutUs from "./pages/AboutUs";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import Contact from "./pages/Contact";
 import Details from "./pages/Details";
 import Home from "./pages/Home";
@@ -29,13 +30,14 @@ const router = createBrowserRouter(
 				<Route path=":category" element={<ShpoingList />} />
 			</Route>
 			<Route path="cart" element={<Cart />} />
+			<Route path="checkout" element={<Checkout />} />
 			<Route path="contact" element={<Contact />} />
 			<Route path="about" element={<AboutUs />} />
 			<Route path="details/:id" element={<Details />} />
 			<Route path="login" element={<Login />} action={loginAction} />
 			<Route path="signup" element={<SignUp />} action={SignupAction} />
-		</Route>
-	)
+		</Route>,
+	),
 );
 
 const App = () => {

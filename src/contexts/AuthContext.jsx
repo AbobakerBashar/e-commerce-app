@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
 
 import { useDispatch } from "react-redux";
 
@@ -9,24 +9,20 @@ import { clearUserEmail, setUserEmail } from "../redux/authSlice";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-	const [email, setEmail] = useState("");
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		const unsbscripe = onAuthStateChanged(auth, (user) => {
+		const unsubscribe = onAuthStateChanged(auth, (user) => {
 			if (!user) {
 				dispatch(clearUserEmail());
 				return;
 			}
-			setEmail(user?.email);
-			dispatch(setUserEmail(email));
+			dispatch(setUserEmail(user.email));
 		});
-		return () => unsbscripe();
-	}, [dispatch, email]);
+		return () => unsubscribe();
+	}, [dispatch]);
 
-	return (
-		<AuthContext.Provider value={{ setEmail }}>{children}</AuthContext.Provider>
-	);
+	return <AuthContext.Provider value={{}}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {

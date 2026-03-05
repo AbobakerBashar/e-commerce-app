@@ -1,26 +1,18 @@
-import { Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Navigate, useNavigate } from "react-router-dom";
 
 import { selectUser } from "../redux/authSlice";
 import { clearCart, getCart, getCartLength } from "../redux/cartSlice";
 import { formatCurency } from "../utils/formatCurency";
 
-import { Trash2 } from "lucide-react";
+import { ShoppingBag, Trash2 } from "lucide-react";
 import CartItem from "../components/CartItem";
 import Loader from "../components/Loader";
-
-// export const loader = async ({ request }) => {
-// 	const url = new URL(request.url);
-// 	const pathName = url.pathname;
-
-// 	requiredAuth({ message: "You must to login first", redirectTo: pathName });
-// 	return null;
-// };
-// const auth = store.getState().auth;
 
 const Cart = () => {
 	const { email, loading } = useSelector(selectUser);
 	const dispatch = useDispatch();
+	const navigate = useNavigate();
 	const cart = useSelector(getCart);
 	const cartLength = useSelector(getCartLength);
 	const totalPrice = cart.reduce(
@@ -34,7 +26,7 @@ const Cart = () => {
 
 	if (loading) return <Loader />;
 
-	// if (!email) return <Navigate to={"/login?redirectTo=/cart"} replace />;
+	if (!email) return <Navigate to={"/login?redirectTo=/cart"} replace />;
 	if (cartLength === 0)
 		return (
 			<h2 className="pt-25 text-center text-2xl font-medium">
@@ -55,12 +47,19 @@ const Cart = () => {
 			{cart.map((item) => (
 				<CartItem key={item.id} cart={item} />
 			))}
-			<div className="fixed flex flex-col bottom-2 p-3 bg-slate-50 dark:bg-slate-900 shadow dark:shadow-secondary/20 font-medium right-5 text-lg">
-				<p className=" text-nowrap">
-					Total price = {formatCurency(totalPrice)}
-				</p>
-				<span className="w-full h-[2px] mb-[1.5px] bg-primary"></span>
-				<span className="w-full h-[2px] bg-primary"></span>
+
+			{/* Total & Checkout */}
+			<div className="flex flex-col items-center gap-4 mt-8 px-5">
+				<div className="text-xl font-bold text-slate-800 dark:text-slate-100">
+					Total: {formatCurency(totalPrice)}
+				</div>
+				<button
+					onClick={() => navigate("/checkout")}
+					className="flex items-center gap-2 bg-primary hover:bg-orange-600 text-white font-semibold text-lg px-10 py-3 rounded-full shadow-lg transition duration-300 cursor-pointer"
+				>
+					<ShoppingBag size={20} />
+					Checkout
+				</button>
 			</div>
 		</div>
 	);

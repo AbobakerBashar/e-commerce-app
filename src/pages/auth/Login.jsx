@@ -9,6 +9,7 @@ import {
 	useSearchParams,
 } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import toast from "react-hot-toast";
 import { auth } from "../../firebase/config";
 import Input from "../../components/Input";
 import FormButton from "../../components/FormButton";
@@ -24,8 +25,10 @@ export const action = async ({ request }) => {
 
 	try {
 		await signInWithEmailAndPassword(auth, email, password);
+		toast.success("Logged in successfully!");
 		return redirect(pathName);
 	} catch (error) {
+		toast.error(error.message);
 		return error.message;
 	}
 };

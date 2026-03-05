@@ -7,6 +7,7 @@ import {
 	useSearchParams,
 } from "react-router-dom";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import toast from "react-hot-toast";
 import { auth } from "../../firebase/config";
 import FormButton from "../../components/FormButton";
 import Input from "../../components/Input";
@@ -20,8 +21,10 @@ export const action = async ({ request }) => {
 	const password = formData.get("password");
 	try {
 		await createUserWithEmailAndPassword(auth, email, password);
+		toast.success("Account created successfully!");
 		return redirect("/");
 	} catch (err) {
+		toast.error(err.message);
 		return err;
 	}
 };
