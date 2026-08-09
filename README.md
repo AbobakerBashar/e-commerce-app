@@ -37,10 +37,21 @@ The project uses **React Router** for navigation, **Redux Toolkit** for global s
 
 - PayPal Checkout
 
-### API
+📡 API
 
-- REST API integration
-- Fetch / Axios
+Product data is provided by the DummyJSON Products API:
+
+DummyJSON Products API
+
+The API is used to retrieve product information such as:
+
+Product names
+Prices
+Categories
+Images
+Ratings
+Stock information
+Product descriptions
 
 ### Development
 
