@@ -62,12 +62,7 @@ const Login = () => {
 					disabled={navigation.state === "submitting"}
 				/>
 			</Form>
-			<div className="flex max-w-xl gap-3 border border-primary w-full items-center justify-center rounded-full h-16">
-				<img src={google_logo} alt="Google logo" />
-				<p className="text-lg text-secondary cursor-pointer font-medium hover:underline">
-					Go With Google
-				</p>
-			</div>
+
 			<div className="flex md:gap-2 font-medium flex-col md:flex-row">
 				<p>Do not have an account?</p>
 				<Link to="/signup" className="text-secondary hover:underline">
